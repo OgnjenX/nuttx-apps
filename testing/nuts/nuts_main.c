@@ -69,5 +69,5 @@ int main(int argc, FAR char **argv)
   nuts_devices_devurandom();
   nuts_devices_devzero();
 
-  return 0;
+  return nuts_aio();
 }

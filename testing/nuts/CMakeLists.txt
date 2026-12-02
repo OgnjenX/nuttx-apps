@@ -34,7 +34,12 @@ if(CONFIG_TESTING_NUTS)
     list(APPEND SRCS ${DEVICES})
   endif() # CONFIG_TESTING_NUTS_DEVICES
 
+  if(CONFIG_TESTING_NUTS_AIO)
+    list(APPEND SRCS aio.c)
+  endif()
+
   set(NUTS_SRCS nuts_main.c ${SRCS})
-  nuttx_add_application(NAME ${CONFIG_TESTING_NUTS_PROGNAME} SRCS ${NUTS_SRCS})
+  nuttx_add_application(NAME ${CONFIG_TESTING_NUTS_PROGNAME} SRCS ${NUTS_SRCS}
+                        DEPENDS cmocka)
 
 endif()

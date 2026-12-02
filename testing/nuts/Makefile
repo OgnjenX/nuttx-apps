@@ -42,4 +42,8 @@ ifeq ($(CONFIG_TESTING_NUTS_DEVICES),y)
 CSRCS += $(wildcard $(CURDIR)/devices/*.c)
 endif # CONFIG_TESTING_NUTS_DEVICES
 
+ifeq ($(CONFIG_TESTING_NUTS_AIO),y)
+CSRCS += aio.c
+endif
+
 include $(APPDIR)/Application.mk

@@ -30,4 +30,14 @@
 #include "dstructs/tests.h"
 #include "devices/tests.h"
 
+/****************************************************************************
+ * Public Function Prototypes
+ ****************************************************************************/
+
+#ifdef CONFIG_TESTING_NUTS_AIO
+int nuts_aio(void);
+#else
+#define nuts_aio() 0
+#endif
+
 #endif /* __APPS_TESTING_NUTS_TESTS_H */

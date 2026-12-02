@@ -120,6 +120,14 @@ config TESTING_NUTS_DEVICES_DEVURANDOM
 
 endif # TESTING_NUTS_DEVICES
 
+config TESTING_NUTS_AIO
+	bool "Asynchronous I/O test"
+	depends on FS_AIO && !DISABLE_MOUNTPOINT
+	default n
+	---help---
+		Test asynchronous write completion and read back the data. The test
+		needs a writable file system at LIBC_TMPDIR, such as mounted tmpfs.
+
 endmenu # Test suites
 
 endif # TESTING_NUTS
